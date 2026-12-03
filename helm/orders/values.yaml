@@ -1,0 +1,10 @@
+image:
+  repository: orders-api
+  tag: ""             # vide = appVersion du Chart.yaml
+  pullPolicy: IfNotPresent
+
+replicas: 2
+
+resources:
+  requests: { cpu: 100m, memory: 128Mi }
+  limits: { memory: 256Mi }
