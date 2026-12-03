@@ -8,3 +8,9 @@ replicas: 2
 resources:
   requests: { cpu: 100m, memory: 128Mi }
   limits: { memory: 256Mi }
+
+config:
+  DB_HOST: postgres.data.svc.cluster.local
+  DB_NAME: orders
+
+dbSecretName: orders-db
