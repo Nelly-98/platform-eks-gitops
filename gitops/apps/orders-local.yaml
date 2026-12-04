@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: orders-local
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/<ton-pseudo>/platform-eks-gitops.git   # ton URL
+    targetRevision: main
+    path: helm/orders
+    helm:
+      releaseName: orders              # garde les mêmes noms de ressources
+      valueFiles:
+        - ../../local/values-local.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: orders-local
+  syncPolicy:
+    automated:
+      prune: true                      # supprime ce qui disparaît de Git
+      selfHeal: true                   # annule les modifications manuelles
+    syncOptions:
+      - CreateNamespace=true
