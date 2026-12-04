@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/<ton-pseudo>/platform-eks-gitops.git   # ton URL
+    repoURL: https://github.com/nelly-98/platform-eks-gitops.git   # ton URL
     targetRevision: main
     path: helm/orders
     helm:
