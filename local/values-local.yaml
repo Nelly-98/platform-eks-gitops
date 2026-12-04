@@ -3,3 +3,6 @@ image:
   pullPolicy: Never
 replicas: 1
 vaultPath: orders/local/db
+image:
+  tag: "0.3.2"
+  pullPolicy: Never
