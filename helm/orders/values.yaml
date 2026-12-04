@@ -12,5 +12,7 @@ resources:
 config:
   DB_HOST: postgres.data.svc.cluster.local
   DB_NAME: orders
+  KAFKA_BOOTSTRAP: orders-kafka-kafka-bootstrap.kafka.svc:9092
+  KAFKA_TOPIC: orders
 
 dbSecretName: orders-db

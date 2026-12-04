@@ -33,7 +33,7 @@ flowchart LR
 - [x] 1. Poste de travail et CLI AWS en SSO
 - [x] 2. API Python conteneurisée (Dockerfile multi-stage, non-root)
 - [x] 3. Kubernetes local (kind) et chart Helm
-- [ ] 4. PostgreSQL et Kafka sur Kubernetes
+- [x] 4. PostgreSQL et Kafka sur Kubernetes
 - [ ] 5. Gestion des secrets : Vault et External Secrets Operator
 - [ ] 6. GitOps avec Argo CD
 - [ ] 7. CI avec Jenkins (Shared Library, agents Kubernetes)
@@ -81,7 +81,9 @@ curl localhost:8080/health/live
   erreur. La parade est un `values.schema.json`.
 - **`STATUS: deployed` ne prouve pas que l'application fonctionne** :
   en CI/CD, il faut ajouter `--wait` et le rollback automatique en cas d'échec.
-
+- **Un message invalide peut bloquer tout un consumer** (poison pill) : il plante,
+  redémarre, relit le même message, et ainsi de suite. Parade : ignorer ou isoler
+  les messages illisibles (Dead Letter Queue) au lieu de planter.
 ## Auteure
 
 Nelly Guepnang, ingénieure DevOps / Platform Engineering.

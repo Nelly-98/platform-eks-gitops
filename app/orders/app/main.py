@@ -1,4 +1,6 @@
 import uuid
+import json
+from app import kafka_client
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
@@ -37,6 +39,8 @@ def create_order(order: OrderIn):
             "INSERT INTO orders (id, customer_id, amount) VALUES (%s, %s, %s)",
             (order_id, order.customer_id, order.amount),
         )
+        event = {"type": "order-created", "order_id": order_id, **order.model_dump()}
+        kafka_client.publish(key=order.customer_id, value=json.dumps(event))
     return {"order_id": order_id}
 
 
