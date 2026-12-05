@@ -36,7 +36,7 @@ flowchart LR
 - [x] 4. PostgreSQL et Kafka sur Kubernetes
 - [x] 5. Gestion des secrets : Vault et External Secrets Operator
 - [x] 6. GitOps avec Argo CD
-- [ ] 7. CI avec Jenkins (Shared Library, agents Kubernetes)
+- [x] 7. CI avec Jenkins (Shared Library, agents Kubernetes)
 - [ ] 8. Infrastructure AWS avec Terraform (VPC, EKS, ECR, S3)
 - [ ] 9. IRSA, Aurora, MSK, OpenSearch
 - [ ] 10. Promotion des versions avec Kargo
