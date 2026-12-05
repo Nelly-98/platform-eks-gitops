@@ -1,7 +1,7 @@
 image:
   tag: "0.1.0"
   pullPolicy: Never
-replicas: 1
+replicas: 2
 vaultPath: orders/local/db
 image:
   tag: "0.3.2"
