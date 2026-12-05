@@ -6,12 +6,30 @@ controller:
   additionalPlugins:
     - pipeline-utility-steps
     - junit
+    - job-dsl
   JCasC:
     defaultConfig: true
     configScripts:
       welcome: |
         jenkins:
           systemMessage: "Jenkins configuré par JCasC et déployé par Argo CD. Ne rien modifier à la main."
+      jobs: |
+        jobs:
+          - script: >
+              pipelineJob('order-ci') {
+                description('CI de l API orders : tests, puis build de l image')
+                definition {
+                  cpsScm {
+                    scm {
+                      git {
+                        remote { url('https://github.com/nelly-98/platform-eks-gitops.git')}
+                        branches('*/main')
+                      }
+                    }
+                    scriptPath('Jenkinsfile')
+                  }
+                }
+              }
 persistence:
   enabled: true
   size: 2Gi
