@@ -29,7 +29,20 @@ controller:
                     scriptPath('Jenkinsfile')
                   }
                 }
-              }
+      libraries: |
+        unclassified:
+          globalLibraries:
+            libraries:
+              - name: platform-lib
+                defaultVersion: main
+                allowVersionOverride: true
+                retriever:
+                  modernSCM:
+                    libraryPath: jenkins/shared-library
+                    scm:
+                      git:
+                        remote: https://github.com/nelly-98/platform-eks-gitops.git
+          
 persistence:
   enabled: true
   size: 2Gi
