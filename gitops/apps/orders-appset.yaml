@@ -10,7 +10,7 @@ spec:
     - list:
         elements:
           - env: local
-          - env: preprod
+          #- env: preprod
   template:
     metadata:
       name: "orders-{{ .env }}"
