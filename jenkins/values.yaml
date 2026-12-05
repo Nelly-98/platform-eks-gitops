@@ -1,0 +1,17 @@
+controller:
+  javaOpts: "-Xms256m -Xmx768m"
+  resources:
+    requests: { cpu: 250m, memory: 512Mi }
+    limits: { memory: 1Gi }
+  additionalPlugins:
+    - pipeline-utility-steps
+    - junit
+  JCasC:
+    defaultConfig: true
+    configScripts:
+      welcome: |
+        jenkins:
+          systemMessage: "Jenkins configuré par JCasC et déployé par Argo CD. Ne rien modifier à la main."
+persistence:
+  enabled: true
+  size: 2Gi
