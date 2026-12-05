@@ -29,6 +29,7 @@ controller:
                     scriptPath('Jenkinsfile')
                   }
                 }
+              }
       libraries: |
         unclassified:
           globalLibraries:
