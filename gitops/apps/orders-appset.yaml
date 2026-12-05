@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: orders
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - list:
+        elements:
+          - env: local
+          - env: preprod
+  template:
+    metadata:
+      name: "orders-{{ .env }}"
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/nelly-98/platform-eks-gitops.git
+        targetRevision: main
+        path: helm/orders
+        helm:
+          releaseName: orders
+          valueFiles:
+            - "../../local/values-{{ .env }}.yaml"
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "orders-{{ .env }}"
+      syncPolicy:
+        automated: { prune: true, selfHeal: true }
+        syncOptions: [CreateNamespace=true]
