@@ -29,22 +29,22 @@ def call(Map cfg = [:]) {
                     always { junit "${appDir}/report.xml" }
                 }
             }
-        }
-        stage('Build & Push') {
-            when { expression { cfg.image } }    // seulement si une image est demandée
-            steps {
-                script {
-                    env.IMAGE_TAG = env.GIT_COMMIT.take(7)   // le tag = le commit court
+            stage('Build & Push') {
+                when { expression { cfg.image } }    // seulement si une image est demandée
+                steps {
+                    script {
+                        env.IMAGE_TAG = env.GIT_COMMIT.take(7)   // le tag = le commit court
+                    }
+                    container('kaniko') {
+                        sh """
+                        /kaniko/executor \
+                            --context=\$(pwd)/${appDir} \
+                            --dockerfile=\$(pwd)/${appDir}/Dockerfile \
+                            --destination=${cfg.image}:${env.IMAGE_TAG}
+                        """
+                    }
+                    echo "Image publiée : ${cfg.image}:${env.IMAGE_TAG}"
                 }
-                container('kaniko') {
-                    sh """
-                      /kaniko/executor \
-                        --context=\$(pwd)/${appDir} \
-                        --dockerfile=\$(pwd)/${appDir}/Dockerfile \
-                        --destination=${cfg.image}:${env.IMAGE_TAG}
-                    """
-                }
-                echo "Image publiée : ${cfg.image}:${env.IMAGE_TAG}"
             }
         }
     }
