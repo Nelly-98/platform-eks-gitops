@@ -9,3 +9,22 @@ spec:
       resources:
         requests: { cpu: 200m, memory: 256Mi }
         limits: { memory: 512Mi }
+    - name: kaniko
+      # Image "debug" = avec un shell, nécessaire pour les étapes sh de Jenkins
+      image: gcr.io/kaniko-project/executor:v1.23.2-debug
+      command: ["sleep"]
+      args: ["infinity"]
+      resources:
+        requests: { cpu: 250m, memory: 512Mi }
+        limits: { memory: 1Gi }
+      volumeMounts:
+        - name: docker-config
+          mountPath: /kaniko/.docker
+  volumes:
+    # Le Secret créé par External Secrets, monté comme fichier config.json
+    - name: docker-config
+      secret:
+        secretName: ghcr-push
+        items:
+          - key: .dockerconfigjson
+            path: config.json

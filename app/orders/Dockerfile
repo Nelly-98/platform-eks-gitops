@@ -6,6 +6,7 @@ RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 
 # --- Étape 2 : image finale, sans les outils de build ---
 FROM python:3.12-slim
+LABEL org.opencontainers.image.source=https://github.com/nelly-98/platform-eks-gitops
 RUN useradd --uid 10001 --create-home app
 WORKDIR /srv
 COPY --from=build /install /usr/local
