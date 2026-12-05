@@ -37,7 +37,7 @@ flowchart LR
 - [x] 5. Gestion des secrets : Vault et External Secrets Operator
 - [x] 6. GitOps avec Argo CD
 - [x] 7. CI avec Jenkins (Shared Library, agents Kubernetes)
-- [ ] 8. Infrastructure AWS avec Terraform (VPC, EKS, ECR, S3)
+- [x] 8. Terraform + EKS : VPC 3 AZ, état S3 avec verrou natif, EKS Graviton ARM64, Argo CD
 - [ ] 9. IRSA, Aurora, MSK, OpenSearch
 - [ ] 10. Promotion des versions avec Kargo
 - [ ] 11. Troubleshooting en conditions réelles
