@@ -6,6 +6,3 @@ vaultPath: orders/local/db
 image:
   tag: "0.3.2"
   pullPolicy: Never
-vaultPath: orders/preprod/db
-config:
-  KAFKA_GROUP: orders-notifier-preprod

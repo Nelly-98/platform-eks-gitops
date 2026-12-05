@@ -35,7 +35,7 @@ flowchart LR
 - [x] 3. Kubernetes local (kind) et chart Helm
 - [x] 4. PostgreSQL et Kafka sur Kubernetes
 - [x] 5. Gestion des secrets : Vault et External Secrets Operator
-- [ ] 6. GitOps avec Argo CD
+- [x] 6. GitOps avec Argo CD
 - [ ] 7. CI avec Jenkins (Shared Library, agents Kubernetes)
 - [ ] 8. Infrastructure AWS avec Terraform (VPC, EKS, ECR, S3)
 - [ ] 9. IRSA, Aurora, MSK, OpenSearch
