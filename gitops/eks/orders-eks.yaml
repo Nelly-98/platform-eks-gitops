@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: orders-eks
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/nelly-98/platform-eks-gitops.git
+    targetRevision: main
+    path: helm/orders
+    helm:
+      releaseName: orders
+      valueFiles:
+        - ../../local/values-eks.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: orders-eks
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
