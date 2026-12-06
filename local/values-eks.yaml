@@ -1,0 +1,11 @@
+image:
+  repository: <ecr_url>
+  tag: "d0e7e3c"
+  pullPolicy: IfNotPresent
+replicas: 1
+notifierReplicas: 0
+secretStore: aws-secrets
+vaultPath: "rds!cluster-4425630b-a901-4aa1-a84c-5110ca8f1ab8"
+config:
+  DB_HOST: <aurora_endpoint>
+  DB_NAME: orders

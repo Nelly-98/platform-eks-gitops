@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: {{ .Release.Name }}-notifier
 spec:
-  replicas: 1
+  replicas: {{ if hasKey .Values "notifierReplicas" }}{{ .Values.notifierReplicas }}{{ else }}{{ .Values.replicas }}{{ end }}
   selector:
     matchLabels:
       app: {{ .Release.Name }}-notifier
