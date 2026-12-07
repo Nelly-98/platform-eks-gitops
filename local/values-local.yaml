@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/nelly-98/orders-api
-  tag: "d0e7e3c"
+  tag: d0e7e3c
   pullPolicy: IfNotPresent
 replicas: 1
 vaultPath: orders/local/db
