@@ -21,3 +21,11 @@ output "aurora_endpoint" {
 output "db_secret_arn" {
   value = aws_rds_cluster.orders.master_user_secret[0].secret_arn
 }
+
+output "msk_bootstrap" {
+  value = aws_msk_cluster.this.bootstrap_brokers
+}
+
+output "opensearch_endpoint" {
+  value = aws_opensearch_domain.this.endpoint
+}
