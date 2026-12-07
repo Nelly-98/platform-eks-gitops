@@ -9,5 +9,5 @@ spec:
     - image:
         repoURL: ghcr.io/nelly-98/orders-api
         imageSelectionStrategy: NewestBuild
-        platform: linux/arm64
+        #platform: linux/arm64
         discoveryLimit: 5
