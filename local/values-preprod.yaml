@@ -1,6 +1,7 @@
 image:
-  tag: "0.3.2"
-  pullPolicy: Never
+  repository: ghcr.io/nelly-98/orders-api
+  tag: "d0e7e3c"
+  pullPolicy: IfNotPresent
 replicas: 1
 vaultPath: orders/preprod/db
 notifierReplicas: 0
