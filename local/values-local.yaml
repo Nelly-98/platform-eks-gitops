@@ -4,3 +4,4 @@ image:
   pullPolicy: IfNotPresent
 replicas: 1
 vaultPath: orders/local/db
+notifierReplicas: 0
