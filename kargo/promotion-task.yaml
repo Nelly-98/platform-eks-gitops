@@ -22,7 +22,7 @@ spec:
         path: ./repo/local/values-${{ vars.env }}.yaml
         updates:
           - key: image.tag
-            value: ${{ imageFrom(vars.imageRepo).Tag }}
+            value: ${{ quote(imageFrom(vars.imageRepo).Tag) }}
     - uses: git-commit
       config:
         path: ./repo
