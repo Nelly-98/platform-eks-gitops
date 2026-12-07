@@ -1,0 +1,13 @@
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Warehouse
+metadata:
+  name: orders-api
+  namespace: orders
+spec:
+  interval: 5m
+  subscriptions:
+    - image:
+        repoURL: ghcr.io/nelly-98/orders-api
+        imageSelectionStrategy: NewestBuild
+        platform: linux/arm64
+        discoveryLimit: 5

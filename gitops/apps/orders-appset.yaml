@@ -10,10 +10,12 @@ spec:
     - list:
         elements:
           - env: local
-          #- env: preprod
+          - env: preprod
   template:
     metadata:
       name: "orders-{{ .env }}"
+      annotations:
+        kargo.akuity.io/authorized-stage: "orders:{{ .env }}"
     spec:
       project: default
       source:

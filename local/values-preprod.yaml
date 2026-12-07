@@ -3,5 +3,6 @@ image:
   pullPolicy: Never
 replicas: 1
 vaultPath: orders/preprod/db
+notifierReplicas: 0
 config:
   KAFKA_GROUP: orders-notifier-preprod

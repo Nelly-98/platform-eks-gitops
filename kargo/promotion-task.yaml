@@ -1,0 +1,36 @@
+apiVersion: kargo.akuity.io/v1alpha1
+kind: PromotionTask
+metadata:
+  name: promote-orders
+  namespace: orders
+spec:
+  vars:
+    - name: repoURL
+      value: https://github.com/nelly-98/platform-eks-gitops.git
+    - name: imageRepo
+      value: ghcr.io/nelly-98/orders-api
+    - name: env
+  steps:
+    - uses: git-clone
+      config:
+        repoURL: ${{ vars.repoURL }}
+        checkout:
+          - branch: main
+            path: ./repo
+    - uses: yaml-update
+      config:
+        path: ./repo/local/values-${{ vars.env }}.yaml
+        updates:
+          - key: image.tag
+            value: ${{ imageFrom(vars.imageRepo).Tag }}
+    - uses: git-commit
+      config:
+        path: ./repo
+        message: "kargo(${{ vars.env }}): orders-api ${{ imageFrom(vars.imageRepo).Tag }}"
+    - uses: git-push
+      config:
+        path: ./repo
+    - uses: argocd-update
+      config:
+        apps:
+          - name: orders-${{ vars.env }}

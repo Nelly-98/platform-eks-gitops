@@ -1,0 +1,31 @@
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: local
+  namespace: orders
+spec:
+  requestedFreight:
+    - origin: { kind: Warehouse, name: orders-api }
+      sources: { direct: true }
+  promotionTemplate:
+    spec:
+      steps:
+        - task: { name: promote-orders }
+          vars:
+            - { name: env, value: local }
+---
+apiVersion: kargo.akuity.io/v1alpha1
+kind: Stage
+metadata:
+  name: preprod
+  namespace: orders
+spec:
+  requestedFreight:
+    - origin: { kind: Warehouse, name: orders-api }
+      sources: { stages: [local] }
+  promotionTemplate:
+    spec:
+      steps:
+        - task: { name: promote-orders }
+          vars:
+            - { name: env, value: preprod }
