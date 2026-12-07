@@ -39,7 +39,7 @@ flowchart LR
 - [x] 7. CI avec Jenkins (Shared Library, agents Kubernetes)
 - [x] 8. Terraform + EKS : VPC 3 AZ, état S3 avec verrou natif, EKS Graviton ARM64, Argo CD
 - [x] 9. Services AWS : Aurora + Secrets Manager + ESO (Pod Identity), ECR, MSK, OpenSearch (VPC)
-- [ ] 10. Promotion des versions avec Kargo
+- [x] 10. Kargo : Warehouse GHCR, local (auto) → preprod (manuel), PromotionTask réutilisable, jeton Git via Vault
 - [ ] 11. Troubleshooting en conditions réelles
 
 ## Structure du dépôt

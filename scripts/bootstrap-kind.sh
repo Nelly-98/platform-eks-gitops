@@ -60,6 +60,7 @@ read -rsp "Jeton GHCR (write:packages) : " GHCR_TOKEN; echo
 read -rsp "Jeton GitHub pour Kargo (Contents: read/write) : " KARGO_TOKEN; echo
 
 printf %s "$PG_PWD"      | vault_exec vault kv put secret/orders/local/db   username=orders   password=-
+printf %s "$PG_PWD"      | vault_exec vault kv put secret/orders/preprod/db username=orders   password=-
 printf %s "$GHCR_TOKEN"  | vault_exec vault kv put secret/ci/ghcr           username="$GH_USER" token=-
 printf %s "$KARGO_TOKEN" | vault_exec vault kv put secret/ci/github-kargo   username="$GH_USER" token=-
 
