@@ -3,9 +3,10 @@ image:
   tag: "d0e7e3c"
   pullPolicy: IfNotPresent
 replicas: 1
-notifierReplicas: 0
+notifierReplicas: 1
 secretStore: aws-secrets
-vaultPath: "rds!cluster-4425630b-a901-4aa1-a84c-5110ca8f1ab8"
+vaultPath: "rds!cluster-b64c7cd2-66a7-49d9-8250-6913c834f5ef"
 config:
   DB_HOST: platform-eks-orders.cluster-c9s4cikgqpbn.eu-west-3.rds.amazonaws.com
   DB_NAME: orders
+  KAFKA_BOOTSTRAP: "b-1.platformeks.37wae2.c4.kafka.eu-west-3.amazonaws.com:9092,b-2.platformeks.37wae2.c4.kafka.eu-west-3.amazonaws.com:9092"
