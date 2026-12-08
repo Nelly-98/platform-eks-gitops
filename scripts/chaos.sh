@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Exercices de troubleshooting : ./scripts/chaos.sh <1-4>
+# Les pannes sont encodées pour ne pas lire la réponse. Ne décode pas : diagnostique !
+set -euo pipefail
+case "${1:-}" in
+  1) echo "a3ViZWN0bCAtbiBkYXRhIHNjYWxlIHN0YXRlZnVsc2V0IHBvc3RncmVzIC0tcmVwbGljYXM9MCA+L2Rldi9udWxs" | base64 -d | bash; echo "Alerte : /orders répond en erreur sur l'environnement local. Rien n'a été déployé.";;
+  2) echo "UD0kKGt1YmVjdGwgLW4gdmF1bHQgZXhlYyB2YXVsdC0wIC0tIHZhdWx0IGt2IGdldCAtZmllbGQ9cGFzc3dvcmQgc2VjcmV0L29yZGVycy9sb2NhbC9kYik7IGt1YmVjdGwgLW4gdmF1bHQgZXhlYyB2YXVsdC0wIC0tIHZhdWx0IGt2IHB1dCBzZWNyZXQvY2hhb3MvYmFja3VwLWRiIHBhc3N3b3JkPSIkUCIgPi9kZXYvbnVsbDsga3ViZWN0bCAtbiB2YXVsdCBleGVjIHZhdWx0LTAgLS0gdmF1bHQga3YgcGF0Y2ggc2VjcmV0L29yZGVycy9sb2NhbC9kYiBwYXNzd29yZD0iQ2hhb3MtJFJBTkRPTSRSQU5ET00iID4vZGV2L251bGw7IGt1YmVjdGwgLW4gb3JkZXJzLWxvY2FsIGFubm90YXRlIGV4dGVybmFsc2VjcmV0IG9yZGVycy1kYiBmb3JjZS1zeW5jPSQoZGF0ZSArJXMpIC0tb3ZlcndyaXRlID4vZGV2L251bGw7IHNsZWVwIDg7IGt1YmVjdGwgLW4gb3JkZXJzLWxvY2FsIHJvbGxvdXQgcmVzdGFydCBkZXBsb3kgb3JkZXJzLWFwaSA+L2Rldi9udWxs" | base64 -d | bash; echo "Alerte : après un redémarrage de routine, l'API local ne fonctionne plus correctement. Aucun commit récent.";;
+  3) echo "a3ViZWN0bCB0YWludCBub2RlcyAtLWFsbCBjaGFvcz1vbjpOb1NjaGVkdWxlIC0tb3ZlcndyaXRlID4vZGV2L251bGw7IGt1YmVjdGwgLW4gb3JkZXJzLWxvY2FsIHJvbGxvdXQgcmVzdGFydCBkZXBsb3kgb3JkZXJzLWFwaSA+L2Rldi9udWxs" | base64 -d | bash; echo "Alerte : un redémarrage de l'API local a été lancé il y a une minute, mais la nouvelle version ne démarre jamais.";;
+  4) echo "VD0kKGt1YmVjdGwgLW4gdmF1bHQgZXhlYyB2YXVsdC0wIC0tIHZhdWx0IGt2IGdldCAtZmllbGQ9dG9rZW4gc2VjcmV0L2NpL2dpdGh1Yi1rYXJnbyk7IGt1YmVjdGwgLW4gdmF1bHQgZXhlYyB2YXVsdC0wIC0tIHZhdWx0IGt2IHB1dCBzZWNyZXQvY2hhb3MvYmFja3VwLWthcmdvIHRva2VuPSIkVCIgPi9kZXYvbnVsbDsga3ViZWN0bCAtbiB2YXVsdCBleGVjIHZhdWx0LTAgLS0gdmF1bHQga3YgcGF0Y2ggc2VjcmV0L2NpL2dpdGh1Yi1rYXJnbyB0b2tlbj1naXRodWJfcGF0X2NoYW9zX2ludmFsaWRlID4vZGV2L251bGw7IGt1YmVjdGwgLW4gb3JkZXJzIGFubm90YXRlIGV4dGVybmFsc2VjcmV0IGdpdGh1Yi1jcmVkcyBmb3JjZS1zeW5jPSQoZGF0ZSArJXMpIC0tb3ZlcndyaXRlID4vZGV2L251bGw=" | base64 -d | bash; echo "Alerte : la promotion d'une version vers local échoue dans Kargo. Lance une promotion pour reproduire.";;
+  *) echo "Usage : $0 <1|2|3|4>"; exit 1;;
+esac
